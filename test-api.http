@@ -1,0 +1,101 @@
+### Loan Eligibility API Test Cases
+### Use with REST Client extension in VS Code or similar tools
+
+@baseUrl = http://localhost:3000
+@nationalId = 63-1234567-A-12
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Test Case 1: Eligible Applicant - Tendai Moyo
+POST {{baseUrl}}/api/loan-eligibility
+Content-Type: application/json
+
+{
+  "nationalId": "63-1234567-A-12",
+  "loanAmount": 10000,
+  "termMonths": 12
+}
+
+### Test Case 2: Eligible Applicant - Rutendo Chiwenga
+POST {{baseUrl}}/api/loan-eligibility
+Content-Type: application/json
+
+{
+  "nationalId": "89-2345678-B-23",
+  "loanAmount": 15000,
+  "termMonths": 24
+}
+
+### Test Case 3: Declined - Low Credit Score & Active Defaults (Kudzai Mutasa)
+POST {{baseUrl}}/api/loan-eligibility
+Content-Type: application/json
+
+{
+  "nationalId": "87-4567890-D-45",
+  "loanAmount": 10000,
+  "termMonths": 12
+}
+
+### Test Case 4: Declined - Too Many Active Loans (Nyasha Mugabe)
+POST {{baseUrl}}/api/loan-eligibility
+Content-Type: application/json
+
+{
+  "nationalId": "91-5678901-E-56",
+  "loanAmount": 5000,
+  "termMonths": 6
+}
+
+### Test Case 5: Declined - Exceeds Maximum Active Loans (Panashe Marufu)
+POST {{baseUrl}}/api/loan-eligibility
+Content-Type: application/json
+
+{
+  "nationalId": "93-7890123-G-78",
+  "loanAmount": 8000,
+  "termMonths": 12
+}
+
+### Test Case 6: Declined - Insufficient Salary (Tawanda Chidzonga - large loan)
+POST {{baseUrl}}/api/loan-eligibility
+Content-Type: application/json
+
+{
+  "nationalId": "88-8901234-H-89",
+  "loanAmount": 50000,
+  "termMonths": 12
+}
+
+### Test Case 7: Validation Error - Invalid National ID Format
+POST {{baseUrl}}/api/loan-eligibility
+Content-Type: application/json
+
+{
+  "nationalId": "invalid-id",
+  "loanAmount": 10000,
+  "termMonths": 12
+}
+
+### Test Case 8: Validation Error - Loan Amount Too High
+POST {{baseUrl}}/api/loan-eligibility
+Content-Type: application/json
+
+{
+  "nationalId": "63-1234567-A-12",
+  "loanAmount": 2000000,
+  "termMonths": 12
+}
+
+### Salary Verification - Tendai Moyo
+GET {{baseUrl}}/api/salary-verification/63-1234567-A-12
+
+### Credit Bureau Report - Tendai Moyo
+GET {{baseUrl}}/api/credit-bureau/63-1234567-A-12
+
+### Salary Verification - Non-existent ID
+GET {{baseUrl}}/api/salary-verification/99-9999999-Z-99
+
+### Credit Bureau - Non-existent ID
+GET {{baseUrl}}/api/credit-bureau/99-9999999-Z-99
+
