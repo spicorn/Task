@@ -2,7 +2,7 @@
 
 A robust, production-ready Loan Eligibility API built for DRS Capital Zimbabwe. This API evaluates loan applications by verifying salary information and credit history through integrated mock services.
 
-## 🏗️ Architecture
+## Architecture
 
 This API follows a clean, modular architecture with separation of concerns:
 
@@ -11,18 +11,18 @@ This API follows a clean, modular architecture with separation of concerns:
 - **Middleware**: Error handling, validation, and logging
 - **Utils**: Shared utilities (logging, etc.)
 
-## 🚀 Features
+##  Features
 
-- ✅ Loan eligibility assessment based on multiple criteria
-- ✅ Integration with mock Salary Verification API
-- ✅ Integration with mock Credit Bureau API
-- ✅ Comprehensive validation and error handling
-- ✅ Structured logging with Winston
-- ✅ Realistic Zimbabwean names and ID formats
-- ✅ Simulated network delays and service failures
-- ✅ RESTful API design
+-  Loan eligibility assessment based on multiple criteria
+-  Integration with mock Salary Verification API
+-  Integration with mock Credit Bureau API
+-  Comprehensive validation and error handling
+-  Structured logging with Winston
+-  Realistic Zimbabwean names and ID formats
+-  Simulated network delays and service failures
+-  RESTful API design
 
-## 📋 Business Rules
+##  Business Rules
 
 The API evaluates loan applications based on the following rules:
 
@@ -33,7 +33,7 @@ The API evaluates loan applications based on the following rules:
 
 If any rule is violated, the application is declined with specific reasons.
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 - **Runtime**: Node.js (ES Modules)
 - **Framework**: Express.js
@@ -41,7 +41,7 @@ If any rule is violated, the application is declined with specific reasons.
 - **Logging**: Winston
 - **CORS**: Enabled for cross-origin requests
 
-## 📦 Installation
+##  Installation
 
 ```bash
 # Install dependencies
@@ -51,7 +51,7 @@ npm install
 cp .env.example .env
 ```
 
-## 🏃 Running Locally
+##  Running Locally
 
 ```bash
 # Development mode (with auto-reload)
@@ -63,7 +63,7 @@ npm start
 
 The API will be available at `http://localhost:3000`
 
-## 📡 API Endpoints
+##  API Endpoints
 
 ### 1. Health Check
 ```
@@ -141,7 +141,7 @@ GET /api/salary-verification/:nationalId
 GET /api/credit-bureau/:nationalId
 ```
 
-## 🧪 Test Cases
+##  Test Cases
 
 ### Test Applicants (Zimbabwean Names)
 
@@ -149,52 +149,52 @@ GET /api/credit-bureau/:nationalId
    - Salary: $8,500/month
    - Credit Score: 720
    - Active Loans: 1
-   - Status: ✅ Eligible
+   - Status:  Eligible
 
 2. **Rutendo Chiwenga** (`89-2345678-B-23`)
    - Salary: $12,000/month
    - Credit Score: 680
    - Active Loans: 2
-   - Status: ✅ Eligible
+   - Status:  Eligible
 
 3. **Tafadzwa Nkomo** (`95-3456789-C-34`)
    - Salary: $6,500/month
    - Credit Score: 750
    - Active Loans: 0
-   - Status: ✅ Eligible
+   - Status:  Eligible
 
 4. **Kudzai Mutasa** (`87-4567890-D-45`)
    - Salary: $15,000/month
    - Credit Score: 590
    - Active Loans: 1
    - Active Defaults: 1
-   - Status: ❌ Declined (low credit score, active defaults)
+   - Status:  Declined (low credit score, active defaults)
 
 5. **Nyasha Mugabe** (`91-5678901-E-56`)
    - Salary: $5,500/month
    - Credit Score: 650
    - Active Loans: 3
-   - Status: ❌ Declined (at maximum active loans)
+   - Status:  Declined (at maximum active loans)
 
 6. **Farai Sibanda** (`85-6789012-F-67`)
    - Salary: $18,000/month
    - Credit Score: 780
    - Active Loans: 2
-   - Status: ✅ Eligible
+   - Status:  Eligible
 
 7. **Panashe Marufu** (`93-7890123-G-78`)
    - Salary: $7,200/month
    - Credit Score: 620
    - Active Loans: 4
-   - Status: ❌ Declined (exceeds maximum active loans)
+   - Status:  Declined (exceeds maximum active loans)
 
 8. **Tawanda Chidzonga** (`88-8901234-H-89`)
    - Salary: $4,800/month
    - Credit Score: 710
    - Active Loans: 1
-   - Status: ✅ Eligible (for smaller loans)
+   - Status:  Eligible (for smaller loans)
 
-## 📝 Example Requests
+##  Example Requests
 
 ### Using cURL
 
@@ -232,7 +232,7 @@ const result = await response.json();
 console.log(result);
 ```
 
-## ☁️ Deployment
+##  Deployment
 
 ### Recommended Platforms
 
@@ -265,7 +265,7 @@ NODE_ENV=production
 LOG_LEVEL=info
 ```
 
-## 🔒 Error Handling
+##  Error Handling
 
 The API handles various error scenarios:
 
@@ -274,7 +274,7 @@ The API handles various error scenarios:
 - **Not Found**: Returns 404 for missing resources
 - **Internal Errors**: Returns 500 with error details (detailed in development, generic in production)
 
-## 📊 Logging
+##  Logging
 
 Structured logging is implemented using Winston:
 
@@ -285,7 +285,7 @@ Structured logging is implemented using Winston:
 
 Logs are output to console and can be configured to write to files in production.
 
-## 🎯 Improvements for Production
+##  Improvements for Production
 
 Given more time, I would implement:
 
@@ -339,16 +339,13 @@ Given more time, I would implement:
     - Audit logging
     - Data retention policies
 
-## 📄 License
+##  License
 
 This project is created for technical assessment purposes.
 
-## 👤 Author
+##  Author
 
 Built for DRS Capital Zimbabwe Technical Assessment
 
 ---
 
-**Live API URL**: [Deploy to your preferred platform and update this]
-
-**GitHub Repository**: [Your repository URL]
